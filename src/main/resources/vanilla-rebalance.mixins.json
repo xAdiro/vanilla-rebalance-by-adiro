@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.adiro.vanillarebalance.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemStackMixin",
+    "MendingAnvilHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}
