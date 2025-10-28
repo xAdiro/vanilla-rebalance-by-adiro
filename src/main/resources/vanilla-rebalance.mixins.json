@@ -3,8 +3,9 @@
   "package": "dev.adiro.vanillarebalance.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ItemStackMixin",
     "EnchantmentHelperMixin",
+    "FurnaceMinecartMixin",
+    "ItemStackMixin",
     "MendingAnvilHandlerMixin"
   ],
   "injectors": {

@@ -26,7 +26,7 @@ public class Vanillarebalance implements ModInitializer {
 
     private void makeCamelsMilkable(){
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (world.isClient) return ActionResult.PASS;
+            if (world.isClient()) return ActionResult.PASS;
             if (hand != Hand.MAIN_HAND) return ActionResult.PASS;
             if (!(entity instanceof CamelEntity)) return ActionResult.PASS;
             if (hitResult != null) return ActionResult.FAIL; // second action read as attack probably?
