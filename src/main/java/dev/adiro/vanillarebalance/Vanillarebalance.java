@@ -3,13 +3,14 @@ package dev.adiro.vanillarebalance;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
-import net.minecraft.entity.passive.CamelEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.animal.camel.Camel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,34 +27,34 @@ public class Vanillarebalance implements ModInitializer {
 
     private void makeCamelsMilkable(){
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (world.isClient()) return ActionResult.PASS;
-            if (hand != Hand.MAIN_HAND) return ActionResult.PASS;
-            if (!(entity instanceof CamelEntity)) return ActionResult.PASS;
-            if (hitResult != null) return ActionResult.FAIL; // second action read as attack probably?
+            if (world.isClientSide()) return InteractionResult.PASS;
+            if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            if (!(entity instanceof Camel)) return InteractionResult.PASS;
+            //if (hitResult != null) return InteractionResult.FAIL; // idk if this still applies // second action read as attack probably?
 
-            ItemStack heldItem = player.getMainHandStack();
-            if (!heldItem.isOf(Items.BUCKET)) {
-                return ActionResult.PASS;
+            ItemStack heldItem = player.getMainHandItem();
+            if (!heldItem.is(Items.BUCKET)) {
+                return InteractionResult.PASS;
             }
 
             if (!player.isCreative()) {
-                heldItem.decrement(1);
+                heldItem.shrink(1);
             }
 
             ItemStack milkBucket = new ItemStack(Items.MILK_BUCKET);
-            if (!player.getInventory().insertStack(milkBucket)) {
-                    player.dropItem(milkBucket, false);
+            if (!player.getInventory().add(milkBucket)) {
+                    player.drop(milkBucket, false, Prediction.SERVER_ONLY);
             }
 
             world.playSound(
                     null,
-                    entity.getBlockPos(),
-                    SoundEvents.ENTITY_COW_MILK,
-                    SoundCategory.PLAYERS,
+                    entity.blockPosition(),
+                    SoundEvents.COW_MILK,
+                    SoundSource.PLAYERS,
                     1.0f,
                     1.0f
             );
-            return ActionResult.SUCCESS_SERVER;
+            return InteractionResult.SUCCESS_SERVER;
         });
     }
 }
