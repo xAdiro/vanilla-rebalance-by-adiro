@@ -3,24 +3,26 @@
 	"id": "vanilla-rebalance",
 	"version": "${version}",
 	"name": "vanilla-rebalance",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Some custom balance and QOL changes for private SMP",
 	"authors": [
-		"Me!"
+		"Adiro"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/vanilla-rebalance/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"dev.adiro.vanillarebalance.Vanillarebalance"
+			"dev.adiro.vanillarebalance.MakeCamelsMilkableModInitializer",
 		],
 		"client": [
 		],
 		"fabric-datagen": [
+			"dev.adiro.vanillarebalance.FixJungleSaplingsDataGenerator"
 		]
 	},
 	"mixins": [
