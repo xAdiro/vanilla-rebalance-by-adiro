@@ -16,8 +16,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"dev.adiro.vanillarebalance.Vanillarebalance"
 			"dev.adiro.vanillarebalance.MakeCamelsMilkableModInitializer",
+			"dev.adiro.vanillarebalance.minecartsloadchunks.MinecartsLoadChunks"
 		],
 		"client": [
 		],
