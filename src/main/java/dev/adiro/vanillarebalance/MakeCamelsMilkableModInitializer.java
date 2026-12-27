@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Vanillarebalance implements ModInitializer {
+public class MakeCamelsMilkableModInitializer implements ModInitializer {
 	public static final String MOD_ID = "vanilla-rebalance";
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
